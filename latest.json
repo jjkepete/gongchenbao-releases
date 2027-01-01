@@ -1,0 +1,4 @@
+{
+  "payload": "{\"product\":\"cn.engdocs.desktop\",\"target\":\"win32-x64\",\"version\":\"1.0.1-beta.4\",\"expires\":1806548723954,\"size\":218851919,\"sha256\":\"5a8e2af3f7a2ee0f6ec63ecab8c1f0ff936bcdfe1c444b145d745245a19e08ca\",\"url\":\"\",\"feed\":\"\",\"notes\":\"新增帮助菜单、在线检查更新和签名离线更新。当前为定向内测。\"}",
+  "signature": "kZ7h/W0xFx8L/pX2JvnpIkXXJYDh8PybDliC6TyMTfBwBf3IQjy0Vzd7Cp+WuX+hoRLTWhdr+hbR9J3Nx9wNCA=="
+}
