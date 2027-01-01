@@ -1,4 +1,4 @@
 {
-  "payload": "{\"product\":\"cn.engdocs.desktop\",\"target\":\"win32-x64\",\"version\":\"1.0.1-beta.4\",\"expires\":1806548723954,\"size\":218851919,\"sha256\":\"5a8e2af3f7a2ee0f6ec63ecab8c1f0ff936bcdfe1c444b145d745245a19e08ca\",\"url\":\"\",\"feed\":\"\",\"notes\":\"新增帮助菜单、在线检查更新和签名离线更新。当前为定向内测。\"}",
-  "signature": "kZ7h/W0xFx8L/pX2JvnpIkXXJYDh8PybDliC6TyMTfBwBf3IQjy0Vzd7Cp+WuX+hoRLTWhdr+hbR9J3Nx9wNCA=="
+  "payload": "{\"product\":\"cn.engdocs.desktop\",\"target\":\"win32-x64\",\"version\":\"1.0.1-beta.5\",\"expires\":1806581666929,\"size\":218851650,\"sha256\":\"a83171e0aec449807c5266ecec297c53e64299da6b54c55a23d6319abbfdfb44\",\"url\":\"https://github.com/jjkepete/gongchenbao-releases/releases/download/v1.0.1-beta.5/Engdocs-1.0.1-beta.5-x64-Setup.exe\",\"feed\":\"https://raw.githubusercontent.com/jjkepete/gongchenbao-releases/main/latest.json\",\"notes\":\"公开测试版。使用说明和关于页新增工程宝用户交流 QQ 群 479648341。\"}",
+  "signature": "YjooSV02N+I0hghjI0VADV/soBGoncBxTj5x/PUw4t3TAH0zdJ075VXAa4eW60yZeen3t3VWGNhIYI8C01T3BA=="
 }
