@@ -19,3 +19,7 @@ beta.4 及以后可点「帮助 → 检查更新」，下载校验完成后保�
 ## 用户交流
 
 工程宝用户交流 QQ 群 **479648341**。欢迎在 GitHub 点 Star。反馈时请提供软件版本和复现步骤，工程资料和密钥请勿公开上传。
+
+## 开源模块
+
+[工程宝更新模块与配套测试](./update/)使用 [MIT 许可证](./update/LICENSE)。在 Node.js 24 环境下运行 `node --test update/app-update.test.mjs` 即可验证。
