@@ -23,3 +23,5 @@ beta.4 及以后可点「帮助 → 检查更新」，下载校验完成后保�
 ## 开源模块
 
 [工程宝更新模块与配套测试](./update/)使用 [MIT 许可证](./update/LICENSE)。在 Node.js 24 环境下运行 `node --test update/app-update.test.mjs` 即可验证。
+
+[工程工作区与文档定位](./workspace/)提供工程恢复、文档定位和日记会话分区工具，采用 MIT 许可证。
