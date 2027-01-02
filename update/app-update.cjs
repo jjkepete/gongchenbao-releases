@@ -114,7 +114,7 @@ function createUpdater({home,publicKey,current,feed="",fetch=globalThis.fetch,no
       if(new URL(location).origin!=="https://release-assets.githubusercontent.com")throw Error("GitHub 下载地址不受信任");
       r=await fetch(location,{...opts,redirect:"error"});
     }
-    if(!r.ok)throw Error("更新服务返回 HTTP "+r.status+"，请重新检查更新");
+    if(!r.ok && !(headers.Range && r.status===416))throw Error("更新服务返回 HTTP "+r.status+"，请重新检查更新");
     return r;
   }
   async function stage(e,stream,offset,signal) {
@@ -170,6 +170,8 @@ function createUpdater({home,publicKey,current,feed="",fetch=globalThis.fetch,no
       });
     },
     check:()=>job("checking",async signal=>{
+      entry=raw=null;
+      state={...state,version:null,notes:"",size:0};
       if(!state.feed)throw Error("尚未配置更新源，请导入发布者提供的更新清单或设置地址");
       const r=await request(state.feed,signal,15000);
       if(r.status!==200)throw Error("更新清单响应不完整");
@@ -186,7 +188,13 @@ function createUpdater({home,publicKey,current,feed="",fetch=globalThis.fetch,no
       const part=path.join(dir,e.sha256+".part");
       const stat=await fsp.lstat(part).catch(()=>null);
       let offset=stat?.isFile() && stat.size<e.size?stat.size:0;
-      const r=await request(e.url,signal,1800000,offset?{Range:"bytes="+offset+"-"}:{});
+      let r=await request(e.url,signal,1800000,offset?{Range:"bytes="+offset+"-"}:{});
+      if(offset && r.status===416){
+        await r.body?.cancel();
+        signal.throwIfAborted();
+        offset=0;
+        r=await request(e.url,signal,1800000);
+      }
       if(r.status===200)offset=0;
       else if(r.status!==206 || r.headers.get("content-range")!=="bytes "+offset+"-"+(e.size-1)+"/"+e.size)
         throw Error("服务器返回的续传范围错误");

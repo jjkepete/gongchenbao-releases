@@ -68,6 +68,32 @@ test("离线导入只读取清单旁同版本安装包，不接受损坏或超�
   await client.importLocal(json);
   assert.deepEqual(await fs.readFile(await client.verifiedFile()),bytes);
 });
+test("续传范围失效时单次回退完整下载",async t=>{
+  const ranges=[];
+  const {client}=await fixture(t,async (url,opts)=>{
+    if(url.endsWith("json"))return new Response(signed());
+    ranges.push(opts.headers.Range);
+    if(ranges.length===1)return new Response(bytes.subarray(0,4));
+    if(opts.headers.Range)return new Response(null,{status:416});
+    return new Response(bytes);
+  });
+  await client.check();
+  await assert.rejects(client.download());
+  await client.download();
+  assert.deepEqual(ranges,[undefined,"bytes=4-",undefined]);
+  assert.deepEqual(await fs.readFile(await client.verifiedFile()),bytes);
+});
+test("重新查版失败后不能下载上次选中的包",async t=>{
+  let requests=0;
+  const {client}=await fixture(t,async url=>{
+    if(!url.endsWith("json"))throw Error("访问了旧下载地址");
+    return ++requests===1?new Response(signed()):new Response(null,{status:503});
+  });
+  await client.check();
+  await assert.rejects(client.check(),/503/);
+  await assert.rejects(client.download(),/请先检查更新/);
+  assert.ok(!client.state().version);
+});
 test("断网及清单超限不能被显示为最新版",async t=>{
   for (const bad of [()=>{throw Error("network")},()=>new Response("X".repeat(70000))]) {
     const {client}=await fixture(t,bad);
